@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Personal Workspace</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h2>TaskFlow</h2>
+                <span>PERSONAL WORKSPACE</span>
+            </div>
+        </div>
+
+        <p class="side-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-filter="All">▦ &nbsp; All Tasks</button>
+            <button class="nav-item" data-filter="Pending">◷ &nbsp; Pending</button>
+            <button class="nav-item" data-filter="Completed">✓ &nbsp; Completed</button>
+        </nav>
+
+        <p class="side-label category-label">YOUR SPACE</p>
+
+        <div class="categories">
+            <span><i class="dot teal"></i> Personal</span>
+            <span><i class="dot olive"></i> Study</span>
+            <span><i class="dot blue"></i> Work</span>
+            <span><i class="dot orange"></i> Health</span>
+            <span><i class="dot grey"></i> Other</span>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="side-note">
+                <span>✦</span>
+                <p>Small steps create meaningful progress.</p>
+            </div>
+            <small>TASKFLOW · VERSION 1.0</small>
+        </div>
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL DASHBOARD</span>
+                <h1>My Workspace</h1>
+                <p id="todayDate"></p>
+            </div>
+
+            <div class="top-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    ♧ Enable Notifications
+                </button>
+                <button class="primary-btn" id="addTaskBtn">
+                    + Add New Task
+                </button>
+            </div>
+        </header>
+
+
+        <section class="banner">
+            <div>
+                <span class="banner-tag">YOUR DAILY SPACE</span>
+                <h2>Make today count.</h2>
+                <p>A clear plan makes room for better things.</p>
+            </div>
+            <div class="banner-symbol">✦</div>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon teal-bg">▦</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p>All your tasks</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon olive-bg">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p>Tasks finished</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon blue-bg">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Still in progress</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Progress</span>
+                    <span class="stat-icon orange-bg">↗</span>
+                </div>
+                <h2 id="progressPercent">0%</h2>
+                <p>Overall completion</p>
+            </article>
+
+        </section>
+
+
+        <section class="content-grid">
+
+            <section class="tasks-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR ORGANIZATION</span>
+                        <h2>My Tasks</h2>
+                    </div>
+                    <span id="taskCount">0 tasks</span>
+                </div>
+
+                <div class="filter-row">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Pending">Pending</button>
+                    <button class="filter-btn" data-filter="Completed">Completed</button>
+                </div>
+
+                <div class="task-list" id="taskList">
+                    <div class="empty-message">Loading tasks...</div>
+                </div>
+            </section>
+
+
+            <aside class="right-panel">
+
+                <section class="progress-card">
+                    <span class="eyebrow">YOUR PERFORMANCE</span>
+                    <h3>Completion Rate</h3>
+
+                    <div class="progress-circle" id="progressCircle">
+                        <div class="progress-inner">
+                            <strong id="circleProgress">0%</strong>
+                            <span>completed</span>
+                        </div>
+                    </div>
+
+                    <p id="progressMessage">Your progress will appear here.</p>
+                </section>
+
+                <section class="assistant-card">
+                    <div class="assistant-heading">
+                        <span class="assistant-icon">✦</span>
+                        <div>
+                            <h3>TaskFlow Assistant</h3>
+                            <small>YOUR DAILY COMPANION</small>
+                        </div>
+                    </div>
+                    <p id="assistantMessage">
+                        Add your first task and start organizing your day.
+                    </p>
+                </section>
+
+                <section class="reminder-card">
+                    <div class="reminder-heading">
+                        <span>◷</span>
+                        <h3>Reminders</h3>
+                    </div>
+                    <p>Set a date and time for each reminder.</p>
+                    <small id="reminderStatus">
+                        Reminders work while this page is open.
+                    </small>
+                </section>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            <span>TaskFlow</span>
+            <span>Designed for a more organized life.</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- TASK MODAL -->
+
+<div class="modal-overlay" id="taskModal">
+    <section class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">TASK MANAGEMENT</span>
+                <h2 id="modalTitle">Create New Task</h2>
+            </div>
+            <button type="button" class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="taskForm">
+
+            <label for="taskTitle">Task title</label>
+            <input
+                id="taskTitle"
+                type="text"
+                maxlength="150"
+                placeholder="What needs to be done?"
+                required
+            >
+
+            <div class="form-row">
+                <div>
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="taskDeadline">Deadline</label>
+            <input id="taskDeadline" type="datetime-local">
+
+            <label for="taskReminder">Reminder date and time</label>
+            <input id="taskReminder" type="datetime-local">
+
+            <p class="form-hint">
+                Browser notifications require your permission.
+                Reminders are checked while TaskFlow is open.
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-btn" id="saveTaskBtn">
+                    Save Task
+                </button>
+            </div>
+
+        </form>
+    </section>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
